@@ -14,4 +14,5 @@ You can also choose in the configuration where the message will be displayed in 
 > **justbiomemessage.reload** - justbiomemessage.reload - gives the right to reloaded the config
 
 **Version: 1.13-1.20.X**
+
 **Java: 8 or higher**
