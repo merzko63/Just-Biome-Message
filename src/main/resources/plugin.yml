@@ -1,7 +1,8 @@
 name: JustBiomeMessage
 version: '1.0'
 main: ru.merzko63.justbiomemessage.JustBiomeMessage
-api-version: '1.13'
+api-version: '1.21'
+load: POSTWORLD
 
 commands:
   justbiomemessage:

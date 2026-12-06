@@ -1,74 +1,96 @@
-# ============================================
-# JustBiomeMessage Configuration
-# ============================================
+# JustBiomeMessage — config (MC 1.21+)
+# Color codes: &  |  Placeholder: %biome%
+# Reload: /jbm reload  (perm: justbiomemessage.reload)
 
-# ------------------------------------------------------------
-# Message format - use %biome% placeholder for biome name
-# You can use color codes with & (like &a, &e, &c, &l, &n etc.)
-# Example: "&aWelcome to &e%biome%" -> Welcome to [biome] in green
-# ------------------------------------------------------------
+
+# Message template. %biome% = display name of the biome.
+# Example: "&aWelcome to &e%biome%"
 message_format: "&fWelcome to &f%biome%"
 
-# ------------------------------------------------------------
-# Show message only when entering a new biome
-# true  - message only appears when player enters a different biome
-# false - message appears every time player is in a biome (each move)
-# ------------------------------------------------------------
+
+# true  - show only when player enters a DIFFERENT biome
+# false - show on every block move (spammy)
 only_on_new_biome: true
 
-# ------------------------------------------------------------
-# Display type:
-# title     - large text in center of screen (full screen)
-# actionbar - small text above the hotbar
-# ------------------------------------------------------------
+
+# Display: "title" (center screen) or "actionbar" (above hotbar)
 display_type: title
 
-# ------------------------------------------------------------
-# Show messages in underground biomes:
-# true  - messages will appear in caves (Lush Caves, Dripstone Caves, Deep Dark)
-# false - no messages in caves
-# ------------------------------------------------------------
+
+# true  - show messages in cave biomes (lush_caves, dripstone_caves, deep_dark)
+# false - skip cave biomes entirely
 show_in_caves: true
 
-# ============================================================
-# CUSTOM BIOME NAMES
-# ============================================================
-# Here you can set custom names for each biome
-# Format: biome_name: "&cCustom Name"
-# Use color codes with & (like &a = green, &c = red, &6 = gold, &l = bold)
-#
-# Important: Use the exact biome name as in Minecraft (case-sensitive UPPERCASE)
-#
-# Full list of biomes for Minecraft 1.16+:
-# DESERT, PLAINS, FOREST, TAIGA, SWAMP, JUNGLE, BADLANDS,
-# OCEAN, DEEP_OCEAN, RIVER, BEACH, MOUNTAINS, SNOWY_TUNDRA,
-# MUSHROOM_FIELDS, NETHER_WASTES, SOUL_SAND_VALLEY, CRIMSON_FOREST,
-# WARPED_FOREST, BASALT_DELTAS, THE_END, SMALL_END_ISLANDS,
-# END_MIDLANDS, END_HIGHLANDS, END_BARRENS, DRIPSTONE_CAVES,
-# LUSH_CAVES, DEEP_DARK, MEADOW, GROVE, SNOWY_SLOPES, JAGGED_PEAKS,
-# FROZEN_PEAKS, STONY_PEAKS, CHERRY_GROVE, BAMBOO_JUNGLE,
-# OLD_GROWTH_PINE_TAIGA, OLD_GROWTH_SPRUCE_TAIGA, WINDSWEPT_HILLS,
-# WINDSWEPT_GRAVELLY_HILLS, WINDSWEPT_FOREST, FLOWER_FOREST,
-# ICE_SPIKES, SUNFLOWER_PLAINS, WOODED_BADLANDS, ERODED_BADLANDS
-#
-# Default (if not listed): white colored formatted name (e.g., "Deep Dark" -> "Deep Dark")
-# ------------------------------------------------------------
+
+# Custom biome display names.
+# Key   = registry key, lowercase (1.21+). Must match exactly, or log warns "Unknown biome".
+# Value = display text with & color codes.
+# Renamed in 1.21 vs old versions:
+#   snowy_tundra -> snowy_plains
+#   mountains    -> windswept_hills
+# Full list: https://minecraft.wiki/w/Biome#Biome_IDs
+# Unlisted biomes fall back to auto-formatted white name ("deep_dark" -> "Deep Dark").
 biome_names:
-  # Overworld
-  desert: "&e&6Desert"
+
+  # Overworld — plains / forests / jungles / deserts
   plains: "&aPlains"
+  sunflower_plains: "&eSunflower Plains"
   forest: "&2Forest"
-  taiga: "&3Taiga ️"
+  flower_forest: "&dFlower Forest"
+  birch_forest: "&fBirch Forest"
+  dark_forest: "&2Dark Forest"
   jungle: "&2Jungle"
+  bamboo_jungle: "&aBamboo Jungle"
+  sparse_jungle: "&2Sparse Jungle"
+  desert: "&eDesert"
+  savanna: "&6Savanna"
   swamp: "&2Swamp"
+  mangrove_swamp: "&2Mangrove Swamp"
+  taiga: "&3Taiga"
+  old_growth_pine_taiga: "&3Old Growth Pine Taiga"
+  old_growth_spruce_taiga: "&3Old Growth Spruce Taiga"
+  snowy_taiga: "&bSnowy Taiga"
   badlands: "&6Badlands"
+  wooded_badlands: "&6Wooded Badlands"
+  eroded_badlands:  "&6Eroded Badlands"
+  cherry_grove: "&dCherry Grove"
+  meadow: "&aMeadow"
+
+  # Oceans / rivers / shores
   ocean: "&9Ocean"
   deep_ocean: "&1Deep Ocean"
+  warm_ocean: "&9Warm Ocean"
+  lukewarm_ocean: "&9Lukewarm Ocean"
+  cold_ocean: "&9Cold Ocean"
+  deep_cold_ocean: "&1Deep Cold Ocean"
+  deep_lukewarm_ocean: "&1Deep Lukewarm Ocean"
+  frozen_ocean: "&bFrozen Ocean"
+  deep_frozen_ocean: "&bDeep Frozen Ocean"
   river: "&9River"
+  frozen_river: "&bFrozen River"
   beach: "&eBeach"
-  mountains: "&7Mountains"
-  snowy_tundra: "&bTundra"
+  snowy_beach: "&bSnowy Beach"
+  stony_shore: "&7Stony Shore"
+
+  # Mountains / peaks / cold
+  windswept_hills: "&7Windswept Hills"
+  windswept_gravelly_hills: "&7Windswept Gravelly Hills"
+  windswept_forest: "&2Windswept Forest"
+  snowy_plains: "&bSnowy Plains"
+  ice_spikes: "&bIce Spikes"
+  snowy_slopes: "&bSnowy Slopes"
+  grove: "&bGrove"
+  jagged_peaks: "&7Jagged Peaks"
+  frozen_peaks: "&bFrozen Peaks"
+  stony_peaks: "&7Stony Peaks"
+
+  # Mushroom
   mushroom_fields: "&dMushroom Fields"
+
+  # Caves
+  dripstone_caves: "&7Dripstone Caves"
+  lush_caves: "&2Lush Caves"
+  deep_dark: "&8Deep Dark"
 
   # Nether
   nether_wastes: "&cNether Wastes"
@@ -77,21 +99,10 @@ biome_names:
   warped_forest: "&5Warped Forest"
   basalt_deltas: "&8Basalt Deltas"
 
-  # Caves
-  dripstone_caves: "&7Dripstone Caves"
-  lush_caves: "&2Lush Caves"
-  deep_dark: "&8Deep Dark"
-
-  # Mountains
-  meadow: "&aMeadow"
-  grove: "&bGrove &b"
-  snowy_slopes: "&bSnowy Slopes"
-  jagged_peaks: "&7Jagged Peaks "
-  frozen_peaks: "&bFrozen Peaks "
-  stony_peaks: "&7Stony Peaks"
-
-  # Cherry Grove
-  cherry_grove: "&dCherry Grove"
-
   # The End
   the_end: "&5The End"
+  end_highlands: "&5End Highlands"
+  end_midlands: "&5End Midlands"
+  end_barrens: "&5End Barrens"
+  small_end_islands: "&5Small End Islands"
+  the_void: "&0The Void"

@@ -1,6 +1,7 @@
 package ru.merzko63.justbiomemessage.moduls;
 
 import org.bukkit.Location;
+import org.bukkit.Registry;
 import org.bukkit.block.Biome;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -30,9 +31,9 @@ public class BiomeListener implements Listener {
 
         if (to == null) return;
 
-        if (from.getBlockX() == to.getBlockX() &&
-                from.getBlockY() == to.getBlockY() &&
-                from.getBlockZ() == to.getBlockZ()) return;
+        if (from.getBlockX() == to.getBlockX()
+                && from.getBlockY() == to.getBlockY()
+                && from.getBlockZ() == to.getBlockZ()) return;
 
         Biome currentBiome = to.getBlock().getBiome();
         boolean isCave = isCaveBiome(currentBiome);
@@ -53,9 +54,11 @@ public class BiomeListener implements Listener {
     }
 
     private boolean isCaveBiome(Biome biome) {
-        String name = biome.name().toLowerCase();
-        return name.contains("cave") || name.contains("underground") ||
-                name.equals("deep_dark") || name.equals("dripstone_caves") ||
-                name.equals("lush_caves");
+        var key = biome.getKey();
+        if (key == null) return false;
+        String name = key.getKey();
+        return name.equals("dripstone_caves")
+                || name.equals("lush_caves")
+                || name.equals("deep_dark");
     }
 }
